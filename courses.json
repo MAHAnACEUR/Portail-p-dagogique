@@ -433,5 +433,42 @@
     "meta": "Programme prévisionnel",
     "url": "",
     "status": "À développer"
+  },
+  {
+    "id": "php",
+    "title": "PHP — Développement web côté serveur",
+    "category": "Développement web",
+    "icon": "code",
+    "description": "Concevoir des applications web dynamiques en PHP, traiter les formulaires et interagir avec des bases de données.",
+    "topics": [
+      "Syntaxe PHP",
+      "Formulaires",
+      "Sessions",
+      "PDO",
+      "Programmation orientée objet",
+      "Sécurité web"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "cpp",
+    "title": "Programmation en C++",
+    "category": "Programmation",
+    "icon": "code",
+    "description": "Maîtriser les fondamentaux du C++ et concevoir des applications en associant programmation procédurale, orientée objet et générique.",
+    "topics": [
+      "Types et fonctions",
+      "Références et pointeurs",
+      "Classes",
+      "RAII",
+      "Polymorphisme",
+      "Templates",
+      "STL"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
   }
 ]

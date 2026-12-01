@@ -305,5 +305,133 @@
     "meta": "Approfondissement prévu · prérequis SQL",
     "url": "",
     "status": "À développer"
+  },
+  {
+    "id": "bash",
+    "title": "Scripting Bash",
+    "category": "Scripting",
+    "icon": "terminal",
+    "description": "Automatiser les tâches sous GNU/Linux en écrivant des scripts robustes et réutilisables.",
+    "topics": [
+      "Variables",
+      "Arguments",
+      "Conditions",
+      "Boucles",
+      "Fonctions",
+      "Redirections",
+      "Codes de retour"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "services-infra",
+    "title": "Services d’infrastructure et réseaux",
+    "category": "Réseaux",
+    "icon": "server",
+    "description": "Installer, configurer, vérifier et dépanner les services essentiels d’une infrastructure informatique.",
+    "topics": [
+      "DNS",
+      "DHCP",
+      "NTP",
+      "HTTP",
+      "Services de fichiers",
+      "Diagnostic"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "conception-bdd",
+    "title": "Conception des bases de données relationnelles",
+    "category": "Bases de données",
+    "icon": "database",
+    "description": "Transformer les besoins métier en un schéma relationnel cohérent, normalisé et exploitable en SQL.",
+    "topics": [
+      "Modèle conceptuel",
+      "Entités et associations",
+      "Cardinalités",
+      "Clés",
+      "Dépendances fonctionnelles",
+      "Normalisation"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "uml",
+    "title": "UML — Modélisation orientée objet",
+    "category": "Conception des SI",
+    "icon": "network",
+    "description": "Représenter la structure et le comportement d’un logiciel avec les diagrammes UML adaptés.",
+    "topics": [
+      "Cas d’utilisation",
+      "Classes",
+      "Séquences",
+      "Activités",
+      "États",
+      "Composants"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "conception-si",
+    "title": "Conception des systèmes d’information",
+    "category": "Conception des SI",
+    "icon": "chart",
+    "description": "Analyser les besoins, les processus et les données pour concevoir un système d’information adapté aux usages d’une organisation.",
+    "topics": [
+      "Analyse des besoins",
+      "Processus métier",
+      "Modélisation",
+      "Architecture",
+      "Spécifications",
+      "Validation"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "programmation-fonctionnelle",
+    "title": "Programmation fonctionnelle",
+    "category": "Programmation",
+    "icon": "code",
+    "description": "Construire des programmes autour de fonctions, de transformations de données et de la composition.",
+    "topics": [
+      "Fonctions pures",
+      "Immutabilité",
+      "Récursivité",
+      "Fonctions d’ordre supérieur",
+      "Map / Filter / Reduce",
+      "Composition"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "virtualisation",
+    "title": "Virtualisation pour débutants",
+    "category": "Systèmes",
+    "icon": "monitor",
+    "description": "Comprendre la virtualisation et créer un environnement de laboratoire avec des machines virtuelles.",
+    "topics": [
+      "Hyperviseurs",
+      "CPU et mémoire",
+      "Disques virtuels",
+      "NAT",
+      "Bridge",
+      "Host-only",
+      "Snapshots"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
   }
 ]

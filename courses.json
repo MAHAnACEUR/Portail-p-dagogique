@@ -29,7 +29,7 @@
       "Scripts"
     ],
     "url": "",
-    "status": "Lien à confirmer"
+    "status": "Version indépendante à préparer"
   },
   {
     "id": "reseaux",
@@ -44,7 +44,7 @@
       "Adressage"
     ],
     "url": "",
-    "status": "Lien à confirmer"
+    "status": "Version indépendante à préparer"
   },
   {
     "id": "linux",
@@ -60,7 +60,7 @@
       "SSH"
     ],
     "url": "",
-    "status": "Lien à confirmer"
+    "status": "Version indépendante à préparer"
   },
   {
     "id": "windows-ad",
@@ -76,7 +76,7 @@
       "GPO"
     ],
     "url": "",
-    "status": "Lien à confirmer"
+    "status": "Version indépendante à préparer"
   },
   {
     "id": "git-docker",
@@ -91,5 +91,219 @@
     ],
     "url": "",
     "status": "En préparation"
+  },
+  {
+    "id": "algorithmique",
+    "title": "Algorithmique et structures de données",
+    "category": "Algorithmique",
+    "icon": "code",
+    "description": "Des premiers algorithmes aux structures de données avancées : concevoir des solutions, les représenter et les mettre en œuvre.",
+    "topics": [
+      "Variables",
+      "Conditions et boucles",
+      "Tableaux",
+      "Récursivité",
+      "Listes",
+      "Piles et files",
+      "Arbres",
+      "Graphes"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "complexite",
+    "title": "Complexité des algorithmes",
+    "category": "Algorithmique",
+    "icon": "chart",
+    "description": "Évaluer et comparer les coûts en temps et en mémoire des algorithmes, puis choisir une solution adaptée au problème.",
+    "topics": [
+      "Notation O",
+      "Ω et Θ",
+      "Analyse asymptotique",
+      "Tri et recherche",
+      "Récurrences"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "langage-c",
+    "title": "Programmation en langage C",
+    "category": "Programmation",
+    "icon": "code",
+    "description": "Maîtriser la programmation impérative, la mémoire et la manipulation de données en C.",
+    "topics": [
+      "Types",
+      "Fonctions",
+      "Pointeurs",
+      "Structures",
+      "Allocation dynamique",
+      "Fichiers"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "poo",
+    "title": "Programmation orientée objet",
+    "category": "Programmation",
+    "icon": "code",
+    "description": "Comprendre les principes de conception orientée objet indépendamment d’un langage particulier.",
+    "topics": [
+      "Classes et objets",
+      "Encapsulation",
+      "Héritage",
+      "Polymorphisme",
+      "Composition",
+      "Interfaces"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "java",
+    "title": "Programmation Java",
+    "category": "Programmation",
+    "icon": "code",
+    "description": "Développer des applications Java en appliquant les principes de la programmation orientée objet.",
+    "topics": [
+      "Classes",
+      "Interfaces",
+      "Exceptions",
+      "Collections",
+      "Génériques"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "python-poo",
+    "title": "Python orienté objet",
+    "category": "Programmation",
+    "icon": "code",
+    "description": "Concevoir et structurer des programmes Python avec des objets et des composants réutilisables.",
+    "topics": [
+      "Classes",
+      "Méthodes",
+      "Héritage",
+      "Composition",
+      "Exceptions",
+      "Modules"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "html",
+    "title": "HTML — Structuration du Web",
+    "category": "Développement web",
+    "icon": "web",
+    "description": "Construire des pages web sémantiques, structurées et accessibles.",
+    "topics": [
+      "HTML5",
+      "Sémantique",
+      "Formulaires",
+      "Liens",
+      "Accessibilité"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "css",
+    "title": "CSS — Mise en forme du Web",
+    "category": "Développement web",
+    "icon": "web",
+    "description": "Créer des interfaces lisibles, adaptatives et cohérentes sur différents écrans.",
+    "topics": [
+      "Cascade",
+      "Sélecteurs",
+      "Flexbox",
+      "Grid",
+      "Responsive design"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "javascript",
+    "title": "JavaScript — Programmation Web",
+    "category": "Développement web",
+    "icon": "code",
+    "description": "Dynamiser les interfaces et maîtriser la logique de programmation côté navigateur.",
+    "topics": [
+      "DOM",
+      "Événements",
+      "Fonctions",
+      "Objets",
+      "Asynchronisme",
+      "Fetch"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "nodejs",
+    "title": "Node.js — Développement côté serveur",
+    "category": "Développement web",
+    "icon": "server",
+    "description": "Construire des applications et services côté serveur avec JavaScript.",
+    "topics": [
+      "Modules",
+      "npm",
+      "Asynchronisme",
+      "HTTP",
+      "API REST"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "sql",
+    "title": "SQL — Bases de données relationnelles",
+    "category": "Bases de données",
+    "icon": "database",
+    "description": "Interroger, concevoir et manipuler des bases de données relationnelles.",
+    "topics": [
+      "Modèle relationnel",
+      "SELECT",
+      "Jointures",
+      "Agrégations",
+      "DDL",
+      "DML",
+      "Transactions"
+    ],
+    "meta": "Programme prévisionnel",
+    "url": "",
+    "status": "À développer"
+  },
+  {
+    "id": "plsql",
+    "title": "PL/SQL — Programmation de bases de données",
+    "category": "Bases de données",
+    "icon": "database",
+    "description": "Développer des traitements procéduraux dans une base Oracle, en prolongement du SQL.",
+    "topics": [
+      "Blocs PL/SQL",
+      "Curseurs",
+      "Exceptions",
+      "Procédures",
+      "Fonctions",
+      "Triggers"
+    ],
+    "meta": "Approfondissement prévu · prérequis SQL",
+    "url": "",
+    "status": "À développer"
   }
 ]

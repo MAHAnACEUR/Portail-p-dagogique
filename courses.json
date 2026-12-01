@@ -1,0 +1,95 @@
+[
+  {
+    "id": "ccna1",
+    "title": "CCNA 1 — Introduction to Networks",
+    "category": "Réseaux",
+    "icon": "network",
+    "description": "Comprendre les infrastructures réseau, Ethernet, IPv4 et IPv6, le routage et Cisco IOS. Observer les échanges et configurer un réseau de bout en bout.",
+    "meta": "17 modules · 51 applications corrigées",
+    "topics": [
+      "Ethernet",
+      "IPv4 / IPv6",
+      "Cisco IOS",
+      "Packet Tracer"
+    ],
+    "url": "https://mahanaceur.github.io/-cours-ccna1/",
+    "status": "Disponible"
+  },
+  {
+    "id": "powershell",
+    "title": "Initiation à PowerShell",
+    "category": "Scripting",
+    "icon": "terminal",
+    "description": "Apprendre les commandes, les objets, le pipeline et l’automatisation des tâches d’administration.",
+    "meta": "3 modules · 5 TP · 2 bonus",
+    "topics": [
+      "Commandes",
+      "Objets",
+      "Pipeline",
+      "Scripts"
+    ],
+    "url": "",
+    "status": "Lien à confirmer"
+  },
+  {
+    "id": "reseaux",
+    "title": "Fondamentaux des réseaux",
+    "category": "Réseaux",
+    "icon": "router",
+    "description": "Acquérir les bases nécessaires pour comprendre, configurer et diagnostiquer les communications réseau.",
+    "meta": "6 modules · Ateliers · Fiches mémo",
+    "topics": [
+      "Architecture",
+      "Protocoles",
+      "Adressage"
+    ],
+    "url": "",
+    "status": "Lien à confirmer"
+  },
+  {
+    "id": "linux",
+    "title": "Utilisation GNU/Linux",
+    "category": "Systèmes",
+    "icon": "monitor",
+    "description": "Prendre en main Bash, les fichiers, les commandes, les outils de filtrage, Vim et SSH.",
+    "meta": "6 chapitres · 4 ateliers",
+    "topics": [
+      "Bash",
+      "Fichiers",
+      "Vim",
+      "SSH"
+    ],
+    "url": "",
+    "status": "Lien à confirmer"
+  },
+  {
+    "id": "windows-ad",
+    "title": "Windows Server et Active Directory",
+    "category": "Systèmes",
+    "icon": "server",
+    "description": "Administrer une infrastructure Windows Server : domaine, objets Active Directory, stockage, partages et stratégies de groupe.",
+    "meta": "5 chapitres · 5 ateliers",
+    "topics": [
+      "AD DS",
+      "DNS",
+      "AGDLP",
+      "GPO"
+    ],
+    "url": "",
+    "status": "Lien à confirmer"
+  },
+  {
+    "id": "git-docker",
+    "title": "Git et Docker",
+    "category": "DevOps",
+    "icon": "git",
+    "description": "Découvrir le versionnement et la conteneurisation pour les projets informatiques.",
+    "meta": "Parcours envisagé",
+    "topics": [
+      "Git",
+      "Docker"
+    ],
+    "url": "",
+    "status": "En préparation"
+  }
+]

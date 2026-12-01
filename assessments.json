@@ -1,0 +1,188 @@
+{
+  "algorithmique": [
+    {
+      "topic": "Conditions et boucles",
+      "question": "Quelle structure répète une instruction tant qu’une condition est vraie ?",
+      "options": [
+        "SI",
+        "TANT QUE",
+        "Constante",
+        "Déclaration"
+      ],
+      "correct": 1,
+      "explanation": "Une boucle TANT QUE teste la condition avant chaque itération.",
+      "link": ""
+    },
+    {
+      "topic": "Tableaux",
+      "question": "Dans un tableau indexé à partir de zéro contenant 8 éléments, quel est le dernier indice ?",
+      "options": [
+        "8",
+        "6",
+        "7",
+        "9"
+      ],
+      "correct": 2,
+      "explanation": "Les indices vont de 0 à 7.",
+      "link": ""
+    },
+    {
+      "topic": "Récursivité",
+      "question": "Qu’est-ce qui permet normalement de terminer une fonction récursive ?",
+      "options": [
+        "Un cas de base atteignable",
+        "Une variable globale",
+        "Une pile vide imposée",
+        "Un tableau"
+      ],
+      "correct": 0,
+      "explanation": "Le cas de base arrête les appels récursifs lorsque le problème est suffisamment réduit.",
+      "link": ""
+    },
+    {
+      "topic": "Piles et files",
+      "question": "Quelle structure respecte LIFO ?",
+      "options": [
+        "File",
+        "Arbre",
+        "Graphe",
+        "Pile"
+      ],
+      "correct": 3,
+      "explanation": "Le dernier élément empilé est le premier dépilé.",
+      "link": ""
+    },
+    {
+      "topic": "Arbres",
+      "question": "Dans un arbre binaire de recherche sans doublons, où se situent les clés inférieures à la racine ?",
+      "options": [
+        "Sous-arbre droit",
+        "Sous-arbre gauche",
+        "Uniquement dans les feuilles",
+        "N’importe où"
+      ],
+      "correct": 1,
+      "explanation": "Les clés inférieures sont placées dans le sous-arbre gauche.",
+      "link": ""
+    },
+    {
+      "topic": "Graphes",
+      "question": "Quel parcours trouve un plus court chemin en nombre d’arêtes dans un graphe non pondéré ?",
+      "options": [
+        "DFS",
+        "Tri rapide",
+        "BFS",
+        "Recherche dichotomique"
+      ],
+      "correct": 2,
+      "explanation": "BFS explore par distance croissante depuis le sommet initial.",
+      "link": ""
+    }
+  ],
+  "ccna1": [
+    {
+      "topic": "Ethernet",
+      "question": "Quelle adresse un commutateur apprend-il pour construire sa table MAC ?",
+      "options": [
+        "MAC source",
+        "IP destination",
+        "MAC destination",
+        "Port TCP"
+      ],
+      "correct": 0,
+      "explanation": "Il associe la MAC source au port d’entrée et au VLAN.",
+      "link": "m07.html"
+    },
+    {
+      "topic": "IPv4",
+      "question": "Combien d’adresses hôtes ordinaires un réseau /27 offre-t-il ?",
+      "options": [
+        "32",
+        "62",
+        "30",
+        "14"
+      ],
+      "correct": 2,
+      "explanation": "32 adresses moins réseau et broadcast donnent 30 hôtes.",
+      "link": "m11.html"
+    },
+    {
+      "topic": "IPv6",
+      "question": "Quel mécanisme remplace ARP pour résoudre les voisins IPv6 ?",
+      "options": [
+        "DHCPv4",
+        "Neighbor Discovery",
+        "FTP",
+        "NAT"
+      ],
+      "correct": 1,
+      "explanation": "Neighbor Discovery utilise ICMPv6.",
+      "link": "m09.html"
+    },
+    {
+      "topic": "Routage",
+      "question": "Un PC veut joindre un autre sous-réseau. Quelle MAC utilise-t-il normalement comme destination Ethernet ?",
+      "options": [
+        "MAC du serveur distant",
+        "MAC de tous les routeurs",
+        "Sa propre MAC",
+        "MAC de sa passerelle"
+      ],
+      "correct": 3,
+      "explanation": "Le prochain saut local est la passerelle ; l’IP destination reste celle du destinataire.",
+      "link": "m08.html"
+    },
+    {
+      "topic": "Cisco IOS",
+      "question": "Quelle commande active administrativement une interface IOS ?",
+      "options": [
+        "no shutdown",
+        "enable secret",
+        "show interfaces",
+        "copy startup-config running-config"
+      ],
+      "correct": 0,
+      "explanation": "no shutdown active l’interface dans son mode de configuration.",
+      "link": "m10.html"
+    },
+    {
+      "topic": "Protocoles",
+      "question": "Quel protocole traduit couramment un nom de domaine en adresse IP ?",
+      "options": [
+        "ARP",
+        "ICMP",
+        "DNS",
+        "SSH"
+      ],
+      "correct": 2,
+      "explanation": "DNS permet notamment de résoudre les noms en adresses IPv4 ou IPv6.",
+      "link": "m15.html"
+    },
+    {
+      "topic": "Couche physique",
+      "question": "Quelle unité correspond à 100 Mbit/s en Mo/s théoriques ?",
+      "options": [
+        "100",
+        "12,5",
+        "800",
+        "1"
+      ],
+      "correct": 1,
+      "explanation": "Un octet contient huit bits.",
+      "link": "m04.html"
+    },
+    {
+      "topic": "Transport",
+      "question": "Quel échange établit normalement une connexion TCP ?",
+      "options": [
+        "Discover Offer Request ACK",
+        "ARP Request Reply",
+        "Echo Request Reply",
+        "SYN SYN-ACK ACK"
+      ],
+      "correct": 3,
+      "explanation": "TCP utilise un établissement en trois étapes.",
+      "link": "m14.html"
+    }
+  ]
+}

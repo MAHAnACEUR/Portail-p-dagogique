@@ -1,6 +1,6 @@
 # Feuille de route pédagogique
 
-Produit par Maha Naceur.
+Codevia — Une initiative pédagogique de Maha Naceur.
 
 ## Prototype GitHub Pages
 - Catalogue de 27 formations et fiches individuelles.
@@ -16,3 +16,6 @@ Produit par Maha Naceur.
 5. Tableau de bord apprenant et instructeur, consentement, effacement des données, contrôle des recommandations et validation pédagogique.
 
 Aucune migration ni intégration externe n’est réalisée à ce stade. Les seuils de positionnement sont indicatifs et doivent être validés avant un usage d’évaluation formelle.
+
+## Méthode Codevia
+Comprendre, raisonner, construire, collaborer avec l’IA, vérifier et maîtriser, devenir autonome. Les activités IA doivent comporter une validation explicite des résultats et ne remplacent pas les exercices fondamentaux. Voir MANIFESTE.md.

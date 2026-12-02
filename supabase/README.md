@@ -61,7 +61,7 @@ const { data: bilan } = await supabase.rpc('submit_assessment', {
 ## Mise en place sur Supabase
 
 1. Créer un projet sur [supabase.com](https://supabase.com). La région Europe (Paris ou Francfort) est conseillée pour les données des apprenants.
-2. Dans **SQL Editor**, exécuter le contenu de `migrations/20261202000000_schema_initial.sql`, puis celui de `seed.sql`.
+2. Dans **SQL Editor**, exécuter **dans l'ordre** les fichiers de `migrations/` (`20261202000000_schema_initial.sql`, puis `20261202120000_droits_api.sql`), puis `seed.sql`.
    On peut aussi utiliser la CLI : `supabase link --project-ref <ref>`, puis `supabase db push`, puis exécuter `seed.sql`.
 3. Créer son compte, puis se nommer admin une seule fois depuis le SQL Editor :
    ```sql

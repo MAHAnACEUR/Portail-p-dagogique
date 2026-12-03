@@ -11,3 +11,57 @@
 .results-table{width:100%;border-collapse:collapse;font-size:15px}.results-table th,.results-table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}.results-table th{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 header nav a[aria-current=page]{color:#fff;font-weight:700}
 @media(max-width:700px){.results-table td:last-child,.results-table th:last-child{display:none}}
+
+
+/* Codevia / Voxel — identité originale, inspirée des jeux de construction. */
+:root{--bg:#e9e9dc;--paper:#fffdf3;--fg:#202b23;--muted:#4e5e50;--accent:#35652c;--line:#b7c1ad;--soft:#e0ebd3;--shadow:4px 4px 0 #c5cabb;--block-edge:#263628;--block-top:#9abe67;--button-fg:#fff}
+:root.dark{--bg:#171e1c;--paper:#242e29;--fg:#f0f3e7;--muted:#b8c5b7;--accent:#b4e17f;--line:#4e5e51;--soft:#303e2b;--shadow:4px 4px 0 #101813;--block-edge:#101813;--block-top:#638b49;--button-fg:#182015}
+body{background-image:linear-gradient(90deg,transparent 31px,color-mix(in srgb,var(--line) 22%,transparent) 32px),linear-gradient(transparent 31px,color-mix(in srgb,var(--line) 22%,transparent) 32px);background-size:32px 32px}
+h1,h2,h3,.codevia-wordmark,.stats strong{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:-.045em}
+header{background:#202b23;border-bottom:5px solid #769f4b;box-shadow:0 4px 0 #192319}
+.brand-icon{border-radius:0;background:#97bf62;color:#192b1c;box-shadow:inset 4px 4px 0 #c0dc8c,inset -4px -4px 0 #597f39,3px 3px 0 #101810}
+.codevia-wordmark span{color:#b4dc78}
+header nav a{color:#e0e8d9}header nav a:hover{color:#c6eb95;text-decoration:underline;text-underline-offset:5px}
+header button{border-radius:0;border:2px solid #72836b;background:#394a39;box-shadow:inset 2px 2px 0 #65765d,inset -2px -2px 0 #243126}
+main{max-width:1550px}
+.hero{position:relative;overflow:hidden;isolation:isolate;border:3px solid #233322;border-radius:0;background:#263f2e;box-shadow:6px 6px 0 var(--block-edge);min-height:320px}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 39px,#ffffff0b 39px 40px),repeating-linear-gradient(0deg,transparent 0 39px,#ffffff0b 39px 40px),linear-gradient(115deg,#1d3024 0%,#31543a 70%,#406144 100%)}
+.hero:after{content:"";position:absolute;bottom:0;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,#7eab50 0 40px,#9abf63 40px 80px,#527b3e 80px 120px)}
+.hero h1{font-size:clamp(29px,4.2vw,57px);line-height:1.13;text-shadow:3px 3px 0 #14281c}
+.hero .eyebrow{color:#c1e797}.hero p:not(.eyebrow){color:#e1e9d9}
+.hero-art{width:clamp(150px,30vw,410px)}.hero-art svg{display:block;filter:drop-shadow(6px 8px 0 #13251b66)}
+.hero-link,.action{border-radius:0;background:#9fc46b;color:#1b2b1c;border:2px solid #21351f;box-shadow:inset 3px 3px 0 #cbe499,inset -3px -3px 0 #577c39,3px 3px 0 #172b1c;padding:12px 19px}
+.action{background:var(--accent);color:var(--button-fg);box-shadow:inset 2px 2px 0 #ffffff35,inset -2px -2px 0 #00000035,3px 3px 0 var(--block-edge)}
+.hero-link:hover,.action:not(:disabled):hover{filter:brightness(1.09)}
+.hero-link:active,.action:not(:disabled):active{transform:translate(2px,2px);box-shadow:inset 2px 2px 0 #0003}
+.stats div,.course-card,.method-grid article,.detail-panel,.vision{border:2px solid var(--line);border-radius:0;box-shadow:var(--shadow)}
+.stats div{border-top:5px solid var(--block-top);padding:16px 20px}
+.stats strong{color:var(--accent)}
+.eyebrow{font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.11em}
+.course-grid{gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,305px),1fr))}
+.course-card{position:relative;border-top:6px solid var(--block-top);padding:21px;gap:14px;transition:transform .15s,box-shadow .15s}
+.course-card:hover{transform:translate(-1px,-2px);box-shadow:6px 6px 0 var(--block-edge)}
+.course-icon,.method-icon{border-radius:0;border:2px solid var(--line);box-shadow:inset 3px 3px 0 #ffffff35,inset -3px -3px 0 #00000019;background:var(--soft)}
+.course-icon svg{stroke-linecap:square;stroke-linejoin:miter}
+.course-card h3{font-size:19px;line-height:1.35}
+.category{font-family:ui-monospace,Consolas,monospace;line-height:1.3}
+.topics span{border-radius:0;border:1px solid var(--line);padding:3px 7px}
+.card-bottom{border-top:2px dashed var(--line)}
+.course-link,.secondary-action{border:2px solid var(--line);border-radius:0;box-shadow:2px 2px 0 var(--line)}
+.course-link:hover,.secondary-action:hover{border-color:var(--accent);background:var(--soft)}
+.search input,.form input,.filters button,.quiz-option,.unavailable,.result-grid>div,.consent,.notice,.error{border-radius:0;border-width:2px}
+.filters button{box-shadow:2px 2px 0 var(--line)}
+.filters button[aria-pressed=true]{box-shadow:inset 2px 2px 0 #00000014;border-color:var(--accent)}
+.favorite{font-family:system-ui,sans-serif}.favorite[aria-pressed=true]{color:#a66b19}:root.dark .favorite[aria-pressed=true]{color:#f5ce70}
+.method-grid article{border-top:5px solid var(--block-top)}
+.method-grid article:nth-child(4n+2){border-top-color:#6a9c9b}.method-grid article:nth-child(4n+3){border-top-color:#b38d4f}.method-grid article:nth-child(4n+4){border-top-color:#9286bb}
+.method-icon.theory{color:var(--accent)}.method-icon.practice{color:var(--accent)}.method-icon.training,.method-icon.kahoot{color:var(--accent)}
+.codevia-stages article:nth-child(4) .method-icon,.codevia-stages article:nth-child(5) .method-icon{color:var(--accent)}
+.vision{border-left:7px solid var(--block-top)}
+.diagnostic{border-top:6px solid var(--block-top)}
+.detail-hero{min-height:0}
+footer{background:var(--paper);border-top:5px solid var(--line)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header a:focus-visible,header button:focus-visible,.hero a:focus-visible{outline-color:#d6f4a8}
+@media(max-width:700px){header nav{gap:12px}.hero{padding:24px 20px;min-height:0;box-shadow:3px 3px 0 var(--block-edge)}.hero h1{font-size:clamp(27px,7vw,38px)}.course-grid{grid-template-columns:1fr}.course-card{padding:17px}.stats div{padding:12px 15px}.hero-art{display:none}}
+@media(prefers-reduced-motion:reduce){.course-card:hover,.hero-link:active,.action:active{transform:none}}

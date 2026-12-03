@@ -24,7 +24,47 @@
   };
 
   let courses = [];
-  let category = 'Tous';
+  let category = 'Mondes';
+  const worldInfo = {
+    'Algorithmique':['Raisonner','Améthyste','chart'],
+    'Programmation':['Construire','Émeraude','code'],
+    'Développement web':['Créer','Turquoise','web'],
+    'Bases de données':['Structurer','Or','database'],
+    'Réseaux':['Connecter','Lapis-lazuli','network'],
+    'Systèmes':['Administrer','Fer','server'],
+    'Scripting':['Automatiser','Cuivre','terminal'],
+    'DevOps':['Déployer','Redstone','git'],
+    'Conception des SI':['Modéliser','Quartz rose','monitor']
+  };
+  const domains = () => [...new Set(courses.map(c => c.category))].sort((a,b) => {
+    const order=Object.keys(worldInfo);
+    return (order.includes(a)?order.indexOf(a):99)-(order.includes(b)?order.indexOf(b):99)||a.localeCompare(b,'fr');
+  });
+  function selectWorld(name) {
+    category=name;
+    $('#search').value='';
+    filters();
+    render();
+    const focusTarget=name==='Mondes'?$('#filters button'):$('#world-title');
+    if(focusTarget)focusTarget.focus();
+  }
+  function renderWorlds() {
+    const box=$('#worlds');
+    box.replaceChildren();
+    for(const name of domains()) {
+      const [verb,mineral,icon]=worldInfo[name]||['Explorer','Monde','monitor'];
+      const list=courses.filter(c=>c.category===name);
+      const button=el('button','world-card');
+      button.type='button';
+      button.dataset.world=name;
+      const art=el('span','world-cube');
+      art.setAttribute('aria-hidden','true');
+      art.innerHTML='<svg viewBox="0 0 100 90" fill="none"><path class="cube-top" d="M10 24 50 4 90 24 50 44Z"/><path class="cube-front" d="M10 24 50 44v42L10 66Z"/><path class="cube-side" d="M50 44 90 24v42L50 86Z"/><g transform="translate(19 36) scale(1.05)" stroke="white" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">'+(paths[icon]||paths.monitor)+'</g></svg>';
+      button.append(art,el('span','world-mineral',mineral+' · '+verb),el('strong','world-name',name),el('span','world-count',list.length+' formation'+(list.length===1?'':'s')),el('span','world-enter','Explorer le monde →'));
+      button.onclick=()=>selectWorld(name);
+      box.append(button);
+    }
+  }
   let favorites = storage.read(LOCAL_FAVORITES, []);
   if (!Array.isArray(favorites)) favorites = [];
   let remoteFavorites = false; // true : favoris lus et écrits dans le compte
@@ -81,8 +121,15 @@
   // ------------------------------------------------------------ affichage
   function render() {
     const q = normalize($('#search').value.trim());
+    const showWorlds=category==='Mondes'&&!q;
+    $('#worlds').hidden=!showWorlds;
+    $('#courses').hidden=showWorlds;
+    $('#world-title').hidden=showWorlds;
+    $('#saved-count').textContent=favorites.filter(id=>courses.some(c=>c.id===id)).length;
+    if(showWorlds){$('#results').textContent=domains().length+' mondes à explorer';renderWorlds();$('#courses').replaceChildren();return;}
+    $('#world-title').textContent=category==='Mondes'?'Résultats de recherche':category==='Tous'?'Toutes les formations':category==='Favoris'?'Mes favoris':category;
     const list = courses.filter(c =>
-      (category === 'Tous' || (category === 'Favoris' && favorites.includes(c.id)) || c.category === category) &&
+      (category === 'Mondes' || category === 'Tous' || (category === 'Favoris' && favorites.includes(c.id)) || c.category === category) &&
       normalize([c.title, c.category, c.description, ...c.topics].join(' ')).includes(q));
 
     $('#courses').replaceChildren();
@@ -125,12 +172,12 @@
   function filters() {
     const box = $('#filters');
     box.replaceChildren();
-    for (const name of ['Tous', ...new Set(courses.map(c => c.category)), 'Favoris']) {
-      const b = el('button', '', name);
+    for (const name of ['Mondes', 'Tous', ...domains(), 'Favoris']) {
+      const b = el('button', '', name==='Mondes'?'← Les mondes':name==='Tous'?'Tous les cours':name);
       b.dataset.world = name;
       b.type = 'button';
       b.setAttribute('aria-pressed', String(category === name));
-      b.onclick = () => { category = name; filters(); render(); };
+      b.onclick = () => selectWorld(name);
       box.append(b);
     }
   }

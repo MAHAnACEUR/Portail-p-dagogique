@@ -230,7 +230,7 @@
     if (auth.signedIn) {
       try {
         await showAccount();
-        if (redirect && redirect.type === 'signup') status('Adresse e-mail confirmée, bienvenue sur Codevia !', 'notice');
+        if (redirect && redirect.type === 'signup') status('Adresse e-mail confirmée, bienvenue sur Bitopée !', 'notice');
       } catch (err) {
         if (err.status === 401) { await auth.signOut(); }
         $('#account-view').hidden = true;

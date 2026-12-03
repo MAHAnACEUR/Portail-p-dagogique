@@ -1,6 +1,6 @@
 # Feuille de route pédagogique
 
-Codevia — Une initiative pédagogique de Maha Naceur.
+Bitopée — Une initiative pédagogique de Maha Naceur.
 
 ## Prototype GitHub Pages
 - Catalogue de 27 formations et fiches individuelles.
@@ -21,5 +21,5 @@ Codevia — Une initiative pédagogique de Maha Naceur.
 
 Les seuils de positionnement sont indicatifs et doivent être validés avant un usage d’évaluation formelle.
 
-## Méthode Codevia
+## Méthode Bitopée
 Comprendre, raisonner, construire, collaborer avec l’IA, vérifier et maîtriser, devenir autonome. Les activités IA doivent comporter une validation explicite des résultats et ne remplacent pas les exercices fondamentaux. Voir MANIFESTE.md.

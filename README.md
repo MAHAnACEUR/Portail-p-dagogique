@@ -1,4 +1,4 @@
-# Codevia — Comprendre avant de produire
+# Bitopée — Comprendre avant de produire
 
 Portail des formations informatiques, une initiative pédagogique de Maha Naceur.
 
@@ -26,7 +26,7 @@ Le site est fait de fichiers HTML et JavaScript, sans framework ni étape de bui
    - `SUPABASE_SECRET_KEY` : la clé secrète, dans Supabase → Project Settings → API Keys → *Secret keys*. **Elle ne doit jamais figurer dans le code.**
 3. Redéployer le projet pour que les variables soient prises en compte.
 4. Dans Supabase → **Authentication → URL Configuration** :
-   - *Site URL* : l'adresse Vercel du site, par exemple `https://codevia.vercel.app`.
+   - *Site URL* : l'adresse Vercel du site, par exemple `https://bitopee.vercel.app`.
    - *Redirect URLs* : ajouter `https://<adresse-vercel>/**`, ainsi que l'adresse GitHub Pages si elle reste utilisée.
 
 Ensuite, chaque modification fusionnée dans `main` est publiée automatiquement. Chaque pull request reçoit aussi sa propre adresse de prévisualisation.

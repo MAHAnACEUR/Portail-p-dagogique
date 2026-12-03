@@ -1,8 +1,8 @@
-# Codevia — Comprendre avant de produire
+# Bitopée — Comprendre avant de produire
 
 Les fondamentaux de l’informatique à l’ère de l’intelligence artificielle.
 
-Produire une solution ne signifie pas nécessairement la comprendre. Codevia s’appuie sur une expérience d’enseignement en informatique commencée en 2010 et associe rigueur des fondamentaux, expérimentation, esprit critique et apprentissage assisté par IA. L’IA accompagne la réflexion, elle ne s’y substitue pas.
+Produire une solution ne signifie pas nécessairement la comprendre. Bitopée s’appuie sur une expérience d’enseignement en informatique commencée en 2010 et associe rigueur des fondamentaux, expérimentation, esprit critique et apprentissage assisté par IA. L’IA accompagne la réflexion, elle ne s’y substitue pas.
 
 ## Méthode
 1. **Comprendre** — Acquérir les fondamentaux et expliquer les mécanismes.

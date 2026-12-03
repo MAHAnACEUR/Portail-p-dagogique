@@ -251,7 +251,7 @@
       test = t;
       profile = prof;
 
-      document.title = course.title + ' — Codevia';
+      document.title = course.title + ' — Bitopée';
       for (const field of ['title', 'category', 'description', 'meta']) $('#' + field).textContent = course[field] || '';
       course.topics.forEach(topic => $('#topics').append(el('li', '', topic)));
       if (validUrl(course.url)) $('#course-access').append(anchor('Accéder directement au cours →', course.url, 'action'));

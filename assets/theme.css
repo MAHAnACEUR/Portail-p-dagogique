@@ -65,3 +65,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 header a:focus-visible,header button:focus-visible,.hero a:focus-visible{outline-color:#d6f4a8}
 @media(max-width:700px){header nav{gap:12px}.hero{padding:24px 20px;min-height:0;box-shadow:3px 3px 0 var(--block-edge)}.hero h1{font-size:clamp(27px,7vw,38px)}.course-grid{grid-template-columns:1fr}.course-card{padding:17px}.stats div{padding:12px 15px}.hero-art{display:none}}
 @media(prefers-reduced-motion:reduce){.course-card:hover,.hero-link:active,.action:active{transform:none}}
+
+/* Bitopée : neuf mondes, couleur et libellé distincts. */
+[data-world="Réseaux"]{--world:#317d9d;--world-soft:#e0f1f8;--world-ink:#20566d;--world-night:#203f50;--world-light:#8dd3f2}
+[data-world="Scripting"]{--world:#b47c3e;--world-soft:#fae9d4;--world-ink:#814c1d;--world-night:#493725;--world-light:#f3be80}
+[data-world="Systèmes"]{--world:#687b93;--world-soft:#e5eaf2;--world-ink:#43556e;--world-night:#303d50;--world-light:#bacbe6}
+[data-world="DevOps"]{--world:#b75947;--world-soft:#f9e3de;--world-ink:#8f392d;--world-night:#4c302d;--world-light:#ffad98}
+[data-world="Algorithmique"]{--world:#8060ae;--world-soft:#eee5fa;--world-ink:#68428f;--world-night:#413151;--world-light:#d7b6ff}
+[data-world="Programmation"]{--world:#5e914a;--world-soft:#e5f1da;--world-ink:#416735;--world-night:#30452b;--world-light:#b6df94}
+[data-world="Développement web"]{--world:#268b83;--world-soft:#d9f1ed;--world-ink:#1b645e;--world-night:#214740;--world-light:#8fe0cc}
+[data-world="Bases de données"]{--world:#b28b35;--world-soft:#f8edcc;--world-ink:#765918;--world-night:#483e25;--world-light:#f1d27e}
+[data-world="Conception des SI"]{--world:#a65d88;--world-soft:#f6e2ee;--world-ink:#823f69;--world-night:#4c3043;--world-light:#f5aed6}
+.course-card[data-world]{border-top-color:var(--world,var(--block-top))}
+.course-card[data-world] .course-icon,.course-card[data-world] .course-link{background:var(--world-soft,var(--soft));color:var(--world-ink,var(--accent))}
+.course-card[data-world] .category{color:var(--world-ink,var(--accent))}
+:root.dark .course-card[data-world] .course-icon,:root.dark .course-card[data-world] .course-link{background:var(--world-night,var(--soft));color:var(--world-light,var(--accent))}
+:root.dark .course-card[data-world] .category{color:var(--world-light,var(--accent))}
+.filters button[data-world]{border-bottom:4px solid var(--world,var(--line))}
+.filters button[data-world][aria-pressed=true]{background:var(--world-soft,var(--soft));color:var(--world-ink,var(--accent));border-color:var(--world,var(--accent))}
+:root.dark .filters button[data-world][aria-pressed=true]{background:var(--world-night,var(--soft));color:var(--world-light,var(--accent))}
+.stats div:nth-child(2){border-top-color:#4396b5}.stats div:nth-child(3){border-top-color:#c09a45}
+.method-grid article:nth-child(6n+1){border-top-color:#719f4e}.method-grid article:nth-child(6n+2){border-top-color:#4396b5}.method-grid article:nth-child(6n+3){border-top-color:#bd904c}.method-grid article:nth-child(6n+4){border-top-color:#9c79c5}.method-grid article:nth-child(6n+5){border-top-color:#c36e59}.method-grid article:nth-child(6n+6){border-top-color:#3e9d8b}
+.hero:after{background:repeating-linear-gradient(90deg,#7eab50 0 45px,#4396b5 45px 90px,#c09a45 90px 135px,#9c79c5 135px 180px,#c36e59 180px 225px,#3e9d8b 225px 270px)}

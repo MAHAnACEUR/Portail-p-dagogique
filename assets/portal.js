@@ -91,6 +91,7 @@
 
     for (const c of list) {
       const card = el('article', 'course-card');
+      card.dataset.world = c.category;
       const top = el('div', 'card-top');
       const icon = el('span', 'course-icon');
       icon.setAttribute('aria-hidden', 'true');
@@ -126,6 +127,7 @@
     box.replaceChildren();
     for (const name of ['Tous', ...new Set(courses.map(c => c.category)), 'Favoris']) {
       const b = el('button', '', name);
+      b.dataset.world = name;
       b.type = 'button';
       b.setAttribute('aria-pressed', String(category === name));
       b.onclick = () => { category = name; filters(); render(); };

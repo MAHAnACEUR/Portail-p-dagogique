@@ -1,1 +1,288 @@
-(()=>{"use strict";const $=s=>document.querySelector(s),el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n},read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},remove=k=>{try{localStorage.removeItem(k)}catch{}};let dark=read('ccna-theme',false)===true;function theme(){document.documentElement.classList.toggle('dark',dark);$('#theme').textContent=dark?'☀ Clair':'◐ Sombre'}theme();$('#theme').onclick=()=>{dark=!dark;save('ccna-theme',dark);theme()};const id=new URLSearchParams(location.search).get('cours'),key='portal-assessment:'+id;let course,questions=[],answers=[],step=0;const anchor=(label,url,cls='secondary-action')=>{const a=el('a',cls,label);a.href=url;return a};const button=(label,fn,cls='action')=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;return b};const validUrl=s=>typeof s==='string'&&s.startsWith('https://');function showTest(){const panel=$('#test');panel.hidden=false;panel.focus();panel.scrollIntoView({block:'start'});renderQuestion()}function renderQuestion(){const box=$('#quiz'),q=questions[step];box.replaceChildren(el('p','eyebrow','QUESTION '+(step+1)+' / '+questions.length),el('h2','',q.question),el('p','muted',q.topic));const p=el('progress','quiz-progress');p.max=questions.length;p.value=answers.filter(x=>x!==undefined).length;box.append(p);const options=el('div');const next=button(step===questions.length-1?'Afficher mon bilan':'Suivant',()=>{if(answers[step]===undefined)return;if(step===questions.length-1)finish();else{step++;renderQuestion()}});next.disabled=answers[step]===undefined;q.options.forEach((v,i)=>{const l=el('label','quiz-option'),input=el('input');input.type='radio';input.name='answer';input.value=i;input.checked=answers[step]===i;input.onchange=()=>{answers[step]=i;next.disabled=false;p.value=answers.filter(x=>x!==undefined).length};l.append(input,el('span','',v));options.append(l)});box.append(options);if(step>0)box.append(button('← Précédent',()=>{step--;renderQuestion()},'secondary-action'));box.append(next)}function finish(){if(answers.filter(x=>x!==undefined).length!==questions.length)return;const results=questions.map((q,i)=>({topic:q.topic,correct:answers[i]===q.correct,explanation:q.explanation,link:q.link,answer:answers[i]}));const count=results.filter(x=>x.correct).length;save(key,{version:1,answers:[...answers],score:count,total:questions.length});renderResult(results);previous()}function renderResult(results){const box=$('#quiz'),count=results.filter(x=>x.correct).length,percent=Math.round(count/results.length*100);box.replaceChildren(el('p','eyebrow','BILAN INDICATIF · SANS IA'),el('h2','','Votre positionnement'),el('div','result-score',percent+' %'),el('p','',count+' / '+results.length+' réponses correctes · '+(percent<40?'Bases à construire':percent<75?'Acquis à consolider':'Bases solides sur cet échantillon')),el('p','muted','Ce test court ne certifie pas un niveau. Chaque notion n’est évaluée que par un nombre limité de questions.'));const grid=el('div','result-grid');for(const [title,ok] of [['Acquis observés',true],['Notions à revoir',false]]){const part=el('div');part.append(el('h3','',title));const list=el('ul','topic-list');results.filter(x=>x.correct===ok).forEach(x=>list.append(el('li','',x.topic)));if(!list.children.length)list.append(el('li','','Aucun sur cet échantillon.'));part.append(list);grid.append(part)}box.append(grid,el('h3','','Parcours recommandé'));const weak=results.filter(x=>!x.correct);if(!weak.length)box.append(el('p','','Poursuivez avec des exercices pratiques et des problèmes plus complexes.'));for(const x of weak){const p=el('p');p.append(el('strong','',x.topic+' : '),document.createTextNode(x.explanation));if(validUrl(course.url)&&x.link)p.append(document.createTextNode(' '),anchor('Revoir le module',new URL(x.link,course.url).href));box.append(p)}const review=el('details');review.append(el('summary','','Voir les corrections'));questions.forEach((q,i)=>{review.append(el('p','',q.question+' — Réponse attendue : '+q.options[q.correct]+'. '+q.explanation))});box.append(review,button('Recommencer',()=>{answers=[];step=0;renderQuestion()},'secondary-action'),button('Effacer mon résultat local',()=>{remove(key);answers=[];step=0;$('#test').hidden=true;previous()},'secondary-action'));if(validUrl(course.url))box.append(anchor('Accéder au cours',course.url,'action'))}function previous(){const p=$('#previous');p.replaceChildren();const old=read(key,null);if(old&&old.version===1&&old.total===questions.length&&Array.isArray(old.answers)&&old.answers.every((v,i)=>Number.isInteger(v)&&v>=0&&v<questions[i].options.length)){p.append(el('p','muted','Dernier résultat enregistré : '+old.score+'/'+old.total),button('Revoir mon bilan',()=>{answers=[...old.answers];$('#test').hidden=false;renderResult(questions.map((q,i)=>({topic:q.topic,correct:answers[i]===q.correct,explanation:q.explanation,link:q.link})));$('#test').scrollIntoView()},'secondary-action'))}}Promise.all([fetch('courses.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('assessments.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([catalog,banks])=>{course=catalog.find(c=>c.id===id);if(!course){$('#load-status').textContent='Formation introuvable. Revenez au catalogue.';return}questions=banks[id]||[];document.title=course.title+' — Codevia';for(const field of ['title','category','description','meta'])$('#'+field).textContent=course[field];course.topics.forEach(t=>$('#topics').append(el('li','',t)));if(validUrl(course.url))$('#course-access').append(anchor('Accéder directement au cours →',course.url,'action'));else $('#course-access').append(el('p','muted',course.status+' — contenu non publié.'));$('#test-info').textContent=questions.length?questions.length+' questions · environ '+Math.ceil(questions.length*.75)+' minutes':'Test spécifique à cette formation en préparation.';$('#start').disabled=!questions.length;$('#start').onclick=()=>{answers=[];step=0;showTest()};if(questions.length)previous();for(const [title,desc,icon,cls,hash] of [['Cours théorique','Comprendre les notions et les concepts.','▤','theory','theorie'],['Travaux pratiques','Expérimenter en laboratoire.','⌘','practice','pratique'],['Entraînement','Exercices et corrections.','✎','training','entrainement'],['Challenge Kahoot!','Évaluation ludique.','K!','kahoot','kahoot']]){const card=el('article');card.append(el('span','method-icon '+cls,icon),el('h3','',title),el('p','',desc));if(validUrl(course.url))card.append(anchor('Explorer →',id==='ccna1'?new URL('parcours.html#'+hash,course.url).href:course.url));else card.append(el('p','muted','À préparer'));$('#spaces').append(card)}$('#load-status').hidden=true;$('#detail').hidden=false}).catch(()=>{$('#load-status').textContent='Impossible de charger la formation. Actualisez la page.'})})();
+// Codevia — fiche formation et test de positionnement.
+// Le test est corrigé par Supabase (submit_assessment) : les bonnes réponses ne
+// sont jamais envoyées au navigateur avant la soumission. Si le service ne
+// répond pas, repli sur la banque locale assessments.json.
+(() => {
+  'use strict';
+  const { el, storage, auth } = Codevia;
+  const $ = s => document.querySelector(s);
+
+  Codevia.setupTheme($('#theme'));
+  Codevia.mountAccountLink($('#account-link'));
+
+  const id = new URLSearchParams(location.search).get('cours');
+  const localKey = 'portal-assessment:' + id;
+
+  let course;
+  let test = null;      // { mode: 'server'|'local', assessmentId, questions: [...] }
+  let answers = [];
+  let step = 0;
+  let profile = null;   // { consent_at } si connecté
+
+  const validUrl = s => typeof s === 'string' && s.startsWith('https://');
+  const anchor = (label, url, cls = 'secondary-action') => { const a = el('a', cls, label); a.href = url; return a; };
+  const button = (label, fn, cls = 'action') => { const b = el('button', cls, label); b.type = 'button'; b.onclick = fn; return b; };
+
+  // ------------------------------------------------------------ chargement du test
+  async function loadTest() {
+    if (Codevia.enabled) {
+      try {
+        const a = await Codevia.rpc('get_assessment', { p_course_id: id });
+        if (!a || !a.questions || !a.questions.length) return null;
+        return {
+          mode: 'server',
+          assessmentId: a.id,
+          questions: a.questions.map(q => ({ id: q.id, topic: q.topic, question: q.prompt, options: q.options }))
+        };
+      } catch (err) {
+        console.warn('Test Supabase indisponible, repli sur la banque locale :', err.message);
+      }
+    }
+    const banks = await fetch('assessments.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+    const bank = banks[id] || [];
+    return bank.length ? { mode: 'local', questions: bank } : null;
+  }
+
+  async function loadProfile() {
+    if (!auth.signedIn) return null;
+    try {
+      const rows = await Codevia.rest('profiles?select=consent_at&id=eq.' + auth.user.id);
+      return rows[0] || null;
+    } catch { return null; }
+  }
+
+  function privacyNote() {
+    const note = $('#privacy-note');
+    note.replaceChildren();
+    if (!test || test.mode === 'local') {
+      note.textContent = 'Bilan calculé dans ce navigateur, sans IA ni compte. Le résultat reste sur cet appareil.';
+    } else if (!auth.signedIn) {
+      note.append('Correction automatique, sans IA. Sans compte, votre résultat reste sur cet appareil. ',
+        anchor('Se connecter pour le conserver', 'compte.html', ''));
+    } else if (profile && profile.consent_at) {
+      note.append('Correction automatique, sans IA. Votre résultat sera enregistré dans ',
+        anchor('votre compte', 'compte.html', ''), '.');
+    } else {
+      note.append('Correction automatique, sans IA. Vous n’avez pas autorisé l’enregistrement de vos résultats : ',
+        anchor('modifier dans Mon compte', 'compte.html', ''), '.');
+    }
+  }
+
+  // ------------------------------------------------------------ déroulé du test
+  function showTest() {
+    const panel = $('#test');
+    panel.hidden = false;
+    panel.focus();
+    panel.scrollIntoView({ block: 'start' });
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const box = $('#quiz');
+    const qs = test.questions;
+    const q = qs[step];
+    box.replaceChildren(
+      el('p', 'eyebrow', 'QUESTION ' + (step + 1) + ' / ' + qs.length),
+      el('h2', '', q.question),
+      el('p', 'muted', q.topic));
+
+    const progress = el('progress', 'quiz-progress');
+    progress.max = qs.length;
+    progress.value = answers.filter(x => x !== undefined).length;
+    box.append(progress);
+
+    const next = button(step === qs.length - 1 ? 'Afficher mon bilan' : 'Suivant', () => {
+      if (answers[step] === undefined) return;
+      if (step === qs.length - 1) finish();
+      else { step++; renderQuestion(); }
+    });
+    next.disabled = answers[step] === undefined;
+
+    const options = el('div');
+    q.options.forEach((label, i) => {
+      const line = el('label', 'quiz-option');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'answer';
+      input.value = i;
+      input.checked = answers[step] === i;
+      input.onchange = () => {
+        answers[step] = i;
+        next.disabled = false;
+        progress.value = answers.filter(x => x !== undefined).length;
+      };
+      line.append(input, el('span', '', label));
+      options.append(line);
+    });
+    box.append(options);
+    if (step > 0) box.append(button('← Précédent', () => { step--; renderQuestion(); }, 'secondary-action'));
+    box.append(next);
+  }
+
+  async function finish() {
+    const qs = test.questions;
+    if (answers.filter(x => x !== undefined).length !== qs.length) return;
+    const box = $('#quiz');
+    box.replaceChildren(el('p', 'muted', 'Correction en cours…'));
+
+    let bilan;
+    if (test.mode === 'server') {
+      try {
+        const payload = {};
+        qs.forEach((q, i) => { payload[q.id] = answers[i]; });
+        const r = await Codevia.rpc('submit_assessment', { p_assessment_id: test.assessmentId, p_answers: payload });
+        bilan = {
+          stored: r.stored,
+          results: r.results.map(x => ({
+            topic: x.topic, question: x.prompt, correct: x.is_correct,
+            expected: x.options[x.correct_index], explanation: x.explanation, link: x.link
+          }))
+        };
+      } catch (err) {
+        box.replaceChildren(
+          el('p', '', 'La correction n’a pas pu être effectuée : ' + Codevia.messageFor(err)),
+          button('Réessayer', finish),
+          button('Revenir aux questions', () => { step = 0; renderQuestion(); }, 'secondary-action'));
+        return;
+      }
+    } else {
+      bilan = {
+        stored: false,
+        results: qs.map((q, i) => ({
+          topic: q.topic, question: q.question, correct: answers[i] === q.correct,
+          expected: q.options[q.correct], explanation: q.explanation, link: q.link
+        }))
+      };
+    }
+
+    // Copie locale uniquement si le résultat n'est pas conservé dans le compte.
+    storage.write(localKey, bilan.stored ? null : { version: 2, date: new Date().toISOString(), results: bilan.results });
+    renderResult(bilan);
+    previous();
+  }
+
+  // ------------------------------------------------------------ bilan
+  function renderResult({ results, stored }) {
+    const box = $('#quiz');
+    const count = results.filter(x => x.correct).length;
+    const percent = Math.round(count / results.length * 100);
+    const level = percent < 40 ? 'Bases à construire' : percent < 75 ? 'Acquis à consolider' : 'Bases solides sur cet échantillon';
+
+    box.replaceChildren(
+      el('p', 'eyebrow', 'BILAN INDICATIF · SANS IA'),
+      el('h2', '', 'Votre positionnement'),
+      el('div', 'result-score', percent + ' %'),
+      el('p', '', count + ' / ' + results.length + ' réponses correctes · ' + level),
+      el('p', 'muted', 'Ce test court ne certifie pas un niveau. Chaque notion n’est évaluée que par un nombre limité de questions.'));
+
+    if (stored) box.append(el('p', 'notice', '✓ Résultat enregistré dans votre compte.'));
+
+    const grid = el('div', 'result-grid');
+    for (const [title, ok] of [['Acquis observés', true], ['Notions à revoir', false]]) {
+      const part = el('div');
+      part.append(el('h3', '', title));
+      const list = el('ul', 'topic-list');
+      results.filter(x => x.correct === ok).forEach(x => list.append(el('li', '', x.topic)));
+      if (!list.children.length) list.append(el('li', '', 'Aucun sur cet échantillon.'));
+      part.append(list);
+      grid.append(part);
+    }
+    box.append(grid, el('h3', '', 'Parcours recommandé'));
+
+    const weak = results.filter(x => !x.correct);
+    if (!weak.length) box.append(el('p', '', 'Poursuivez avec des exercices pratiques et des problèmes plus complexes.'));
+    for (const x of weak) {
+      const p = el('p');
+      p.append(el('strong', '', x.topic + ' : '), document.createTextNode(x.explanation));
+      if (validUrl(course.url) && x.link) p.append(' ', anchor('Revoir le module', new URL(x.link, course.url).href));
+      box.append(p);
+    }
+
+    const review = el('details');
+    review.append(el('summary', '', 'Voir les corrections'));
+    results.forEach(x => review.append(el('p', '', x.question + ' — Réponse attendue : ' + x.expected + '. ' + x.explanation)));
+    box.append(review,
+      button('Recommencer', () => { answers = []; step = 0; renderQuestion(); }, 'secondary-action'));
+    if (!stored && storage.read(localKey, null)) {
+      box.append(button('Effacer mon résultat local', () => {
+        storage.write(localKey, null);
+        answers = []; step = 0;
+        $('#test').hidden = true;
+        previous();
+      }, 'secondary-action'));
+    }
+    if (validUrl(course.url)) box.append(anchor('Accéder au cours', course.url, 'action'));
+  }
+
+  // Dernier résultat : celui du compte si connecté, sinon la copie locale.
+  async function previous() {
+    const p = $('#previous');
+    p.replaceChildren();
+    if (test.mode === 'server' && auth.signedIn) {
+      try {
+        const rows = await Codevia.rest('attempts?select=score,total,submitted_at&assessment_id=eq.' +
+          test.assessmentId + '&order=submitted_at.desc&limit=1');
+        if (rows.length) {
+          const r = rows[0];
+          p.append(el('p', 'muted', 'Dernier résultat enregistré : ' + r.score + '/' + r.total + ' le ' +
+            new Date(r.submitted_at).toLocaleDateString('fr-FR')), anchor('Voir mes résultats', 'compte.html'));
+          return;
+        }
+      } catch { /* on tente la copie locale */ }
+    }
+    const old = storage.read(localKey, null);
+    if (old && old.version === 2 && Array.isArray(old.results) && old.results.length) {
+      const score = old.results.filter(x => x.correct).length;
+      p.append(el('p', 'muted', 'Dernier résultat sur cet appareil : ' + score + '/' + old.results.length),
+        button('Revoir mon bilan', () => {
+          $('#test').hidden = false;
+          renderResult({ results: old.results, stored: false });
+          $('#test').scrollIntoView();
+        }, 'secondary-action'));
+    }
+  }
+
+  // ------------------------------------------------------------ page
+  Codevia.ready
+    .then(() => Promise.all([Codevia.loadCourses(), loadTest(), loadProfile()]))
+    .then(([{ courses }, t, prof]) => {
+      course = courses.find(c => c.id === id);
+      if (!course) { $('#load-status').textContent = 'Formation introuvable. Revenez au catalogue.'; return; }
+      test = t;
+      profile = prof;
+
+      document.title = course.title + ' — Codevia';
+      for (const field of ['title', 'category', 'description', 'meta']) $('#' + field).textContent = course[field] || '';
+      course.topics.forEach(topic => $('#topics').append(el('li', '', topic)));
+      if (validUrl(course.url)) $('#course-access').append(anchor('Accéder directement au cours →', course.url, 'action'));
+      else $('#course-access').append(el('p', 'muted', course.status + ' — contenu non publié.'));
+
+      const n = test ? test.questions.length : 0;
+      $('#test-info').textContent = n
+        ? n + ' questions · environ ' + Math.ceil(n * 0.75) + ' minutes'
+        : 'Test spécifique à cette formation en préparation.';
+      $('#start').disabled = !n;
+      $('#start').onclick = () => { answers = []; step = 0; showTest(); };
+      privacyNote();
+      if (n) previous();
+
+      for (const [title, desc, icon, cls, hash] of [
+        ['Cours théorique', 'Comprendre les notions et les concepts.', '▤', 'theory', 'theorie'],
+        ['Travaux pratiques', 'Expérimenter en laboratoire.', '⌘', 'practice', 'pratique'],
+        ['Entraînement', 'Exercices et corrections.', '✎', 'training', 'entrainement'],
+        ['Challenge Kahoot!', 'Évaluation ludique.', 'K!', 'kahoot', 'kahoot']
+      ]) {
+        const card = el('article');
+        card.append(el('span', 'method-icon ' + cls, icon), el('h3', '', title), el('p', '', desc));
+        if (validUrl(course.url)) {
+          card.append(anchor('Explorer →', id === 'ccna1' ? new URL('parcours.html#' + hash, course.url).href : course.url));
+        } else {
+          card.append(el('p', 'muted', 'À préparer'));
+        }
+        $('#spaces').append(card);
+      }
+      $('#load-status').hidden = true;
+      $('#detail').hidden = false;
+    })
+    .catch(() => { $('#load-status').textContent = 'Impossible de charger la formation. Actualisez la page.'; });
+})();

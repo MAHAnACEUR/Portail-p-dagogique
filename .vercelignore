@@ -1,0 +1,4 @@
+# Fichiers inutiles au site déployé
+scripts/
+supabase/tests/
+tests/

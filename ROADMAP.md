@@ -15,7 +15,11 @@ Codevia — Une initiative pédagogique de Maha Naceur.
 4. Correction objective côté serveur, IA optionnelle pour expliquer et recommander des contenus à partir du référentiel ; ne pas exposer de clé IA dans le navigateur.
 5. Tableau de bord apprenant et instructeur, consentement, effacement des données, contrôle des recommandations et validation pédagogique.
 
-Aucune migration ni intégration externe n’est réalisée à ce stade. Les seuils de positionnement sont indicatifs et doivent être validés avant un usage d’évaluation formelle.
+### Avancement
+- **Schéma Supabase prêt, pas encore déployé** (`supabase/`). Il couvre le référentiel de compétences et ses prérequis, les questions versionnées avec leur circuit de validation et leurs corrigés invisibles pour les apprenants. Il comprend aussi la correction côté serveur, les rôles apprenant, instructeur et admin, ainsi que le consentement et l'effacement des données. Le site GitHub Pages n'est pas modifié.
+- Reste à faire : application Vercel branchée sur Supabase, notion de groupe ou classe pour l'accès instructeur, tableaux de bord, suppression complète du compte, IA optionnelle.
+
+Les seuils de positionnement sont indicatifs et doivent être validés avant un usage d’évaluation formelle.
 
 ## Méthode Codevia
 Comprendre, raisonner, construire, collaborer avec l’IA, vérifier et maîtriser, devenir autonome. Les activités IA doivent comporter une validation explicite des résultats et ne remplacent pas les exercices fondamentaux. Voir MANIFESTE.md.

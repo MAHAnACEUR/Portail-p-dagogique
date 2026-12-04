@@ -291,16 +291,7 @@
       part.append(list);
       grid.append(part);
     }
-    box.append(renderRevisionPlan(results), grid, el('h3', '', 'Parcours recommandé pour '+course.title),el('p','muted','Objectif pratique conseillé : '+coursePedagogy()[2]+'.'),anchor('Voir ma démarche personnalisée','#approach-title'));
-
-    const weak = results.filter(x => !x.correct);
-    if (!weak.length) box.append(el('p', '', 'Poursuivez avec des exercices pratiques et des problèmes plus complexes.'));
-    for (const x of weak) {
-      const p = el('p');
-      p.append(el('strong', '', x.topic + ' : '), document.createTextNode(x.explanation));
-      if (validUrl(course.url) && x.link) p.append(' ', anchor('Revoir le module', new URL(x.link, course.url).href));
-      box.append(p);
-    }
+    box.append(renderRevisionPlan(results), grid);
 
     const review = el('details');
     review.append(el('summary', '', 'Voir les corrections'));

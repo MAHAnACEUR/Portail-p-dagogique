@@ -1,4 +1,4 @@
-// Codevia — page « Mon compte » : connexion, inscription, consentement,
+// Bitopée — page « Mon compte » : connexion, inscription, consentement,
 // résultats, mot de passe et effacement des données.
 (() => {
   'use strict';

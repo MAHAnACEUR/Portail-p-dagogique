@@ -1,4 +1,4 @@
-// Codevia — page d'accueil : catalogue, filtres, recherche et favoris.
+// Bitopée — page d'accueil : catalogue, filtres, recherche et favoris.
 // Les favoris sont enregistrés dans le compte quand l'utilisateur est connecté,
 // sinon dans ce navigateur.
 (() => {

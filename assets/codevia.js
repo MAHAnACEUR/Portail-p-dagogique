@@ -1,4 +1,4 @@
-// Codevia — bibliothèque commune des pages : accès à Supabase (API REST et
+// Bitopée — bibliothèque commune des pages : accès à Supabase (API REST et
 // authentification) sans dépendance externe, et quelques utilitaires d'interface.
 // Expose window.Codevia. Nécessite assets/config.js chargé avant ce fichier.
 (() => {

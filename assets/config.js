@@ -1,4 +1,4 @@
-// Configuration publique de Codevia.
+// Configuration publique de Bitopée.
 // La clé « publishable » est faite pour être visible dans le navigateur : les
 // règles RLS de Supabase protègent les données. Ne JAMAIS mettre ici la clé
 // secrète (sb_secret_… / service_role) : elle ne sert que côté serveur (api/).

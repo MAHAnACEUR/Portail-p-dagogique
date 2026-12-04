@@ -1,4 +1,4 @@
-# Base de données Supabase — Codevia
+# Base de données Supabase — Bitopée
 
 Ce dossier contient le schéma de la future version Vercel + Supabase. Il n'a **aucun effet sur le site GitHub Pages actuel**, qui continue de lire `courses.json` et `assessments.json`.
 

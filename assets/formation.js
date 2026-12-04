@@ -14,6 +14,33 @@
   const localKey = 'portal-assessment:' + id;
 
   let course;
+  let catalog = [];
+  const prerequisites = {'complexite':['algorithmique'],'langage-c':['algorithmique'],'poo':['algorithmique'],'java':['poo'],'python-poo':['poo'],'cpp':['algorithmique'],'programmation-fonctionnelle':['algorithmique'],'css':['html'],'javascript':['html'],'nodejs':['javascript'],'php':['html'],'sql':['conception-bdd'],'plsql':['sql'],'services-infra':['reseaux'],'windows-ad':['reseaux'],'git-docker':['linux'],'bash':['linux']};
+  const topicAliases = {'IPv4 / IPv6':['IPv4','IPv6']};
+  function renderSkillMap(results = []) {
+    const map = $('#skill-map');
+    map.replaceChildren();
+    let observed = 0;
+    for (const [i, topic] of course.topics.entries()) {
+      const names = topicAliases[topic] || [topic];
+      const matches = results.filter(r => names.includes(r.topic));
+      const covered = names.every(n => matches.some(r => r.topic === n));
+      const state = !matches.length ? 'unknown' : matches.some(r => !r.correct) ? 'review' : covered ? 'observed' : 'partial';
+      if (state === 'observed') observed++;
+      const card = el('article','skill-block'); card.dataset.state = state;
+      card.append(el('span','skill-number',String(i+1).padStart(2,'0')),el('h3','',topic),el('span','skill-state',({unknown:'Non évalué',review:'À revoir',observed:'Acquis observé',partial:'Partiellement évalué'})[state]));
+      map.append(card);
+    }
+    $('#skill-summary').textContent = observed+' / '+course.topics.length+' blocs avec acquis observés sur ce test. Les blocs non évalués ne sont pas des échecs.';
+  }
+  function renderPrerequisites() {
+    const box = $('#prerequisites'); box.replaceChildren();
+    const required = (prerequisites[id] || []).map(k => catalog.find(c=>c.id===k)).filter(Boolean);
+    box.append(el('h3','','Prérequis conseillés'));
+    if (!required.length) box.append(el('p','muted','Aucun parcours préalable imposé.'));
+    else for(const c of required) box.append(anchor(c.title,'formation.html?cours='+encodeURIComponent(c.id)));
+    box.append(el('p','muted','Ces recommandations ne bloquent pas l’accès à la formation.'));
+  }
   let test = null;      // { mode: 'server'|'local', assessmentId, questions: [...] }
   let answers = [];
   let step = 0;
@@ -163,6 +190,7 @@
 
   // ------------------------------------------------------------ bilan
   function renderResult({ results, stored }) {
+    renderSkillMap(results);
     const box = $('#quiz');
     const count = results.filter(x => x.correct).length;
     const percent = Math.round(count / results.length * 100);
@@ -232,6 +260,7 @@
     }
     const old = storage.read(localKey, null);
     if (old && old.version === 2 && Array.isArray(old.results) && old.results.length) {
+      renderSkillMap(old.results);
       const score = old.results.filter(x => x.correct).length;
       p.append(el('p', 'muted', 'Dernier résultat sur cet appareil : ' + score + '/' + old.results.length),
         button('Revoir mon bilan', () => {
@@ -246,6 +275,7 @@
   Codevia.ready
     .then(() => Promise.all([Codevia.loadCourses(), loadTest(), loadProfile()]))
     .then(([{ courses }, t, prof]) => {
+      catalog = courses;
       course = courses.find(c => c.id === id);
       if (!course) { $('#load-status').textContent = 'Formation introuvable. Revenez au catalogue.'; return; }
       test = t;
@@ -254,6 +284,9 @@
       document.title = course.title + ' — Bitopée';
       for (const field of ['title', 'category', 'description', 'meta']) $('#' + field).textContent = course[field] || '';
       course.topics.forEach(topic => $('#topics').append(el('li', '', topic)));
+      $('#progression').dataset.world = course.category;
+      renderPrerequisites();
+      renderSkillMap();
       if (validUrl(course.url)) $('#course-access').append(anchor('Accéder directement au cours →', course.url, 'action'));
       else $('#course-access').append(el('p', 'muted', course.status + ' — contenu non publié.'));
 

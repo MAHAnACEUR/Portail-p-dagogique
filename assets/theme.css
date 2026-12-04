@@ -101,3 +101,6 @@ header a:focus-visible,header button:focus-visible,.hero a:focus-visible{outline
 @media(max-width:900px){.world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.world-grid{grid-template-columns:1fr;gap:14px}.world-card{padding:18px}.world-cube{width:72px}}
 @media(prefers-reduced-motion:reduce){.world-card:hover{transform:none}}
+
+/* Carte pédagogique : état explicite et distinct du score global. */
+.skill-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:20px 0}.skill-block{display:flex;flex-direction:column;gap:8px;min-width:0;padding:16px;border:2px solid var(--line);border-top:6px solid var(--world,var(--accent));background:var(--bg);box-shadow:3px 3px 0 var(--line)}.skill-number{font:700 13px ui-monospace,monospace;color:var(--muted)}.skill-block h3{margin:0;font-size:16px;overflow-wrap:anywhere}.skill-state{font-size:12px;font-weight:700;color:var(--muted);margin-top:auto}.skill-block[data-state=observed]{border-top-color:#609a48}.skill-block[data-state=review]{border-top-color:#c2783e}.skill-block[data-state=partial]{border-top-color:#8b72bb}.skill-block[data-state=observed] .skill-state{color:var(--accent)}#prerequisites{border-bottom:1px dashed var(--line);padding-bottom:12px}

@@ -209,6 +209,60 @@
     previous();
   }
 
+  // ------------------------------------------------------------ feuille de route
+  const ccnaModules = [
+    ['Les réseaux aujourd’hui',[]],['Configuration initiale des commutateurs et terminaux',[]],
+    ['Protocoles et modèles',[]],['Couche physique',['Couche physique']],
+    ['Systèmes de numération',[]],['Couche liaison de données',[]],
+    ['Commutation Ethernet',['Ethernet']],['Couche réseau',['Routage']],
+    ['Résolution d’adresses',['IPv6']],['Configuration initiale d’un routeur',['Cisco IOS']],
+    ['Adressage IPv4',['IPv4']],['Adressage IPv6',[]],['ICMP',[]],
+    ['Couche transport',['Transport']],['Couche application',['Protocoles']],
+    ['Fondamentaux de la sécurité réseau',[]],['Construction d’un petit réseau',[]]
+  ];
+  function revisionPlan(results) {
+    const modules = id === 'ccna1' ? ccnaModules.map(([title,topics],i)=>({title,topics,number:i+1,link:'m'+String(i+1).padStart(2,'0')+'.html'})) :
+      course.topics.map((title,i)=>({title,topics:topicAliases[title]||[title],number:i+1,link:''}));
+    const used = new Set(modules.flatMap(m=>m.topics));
+    for(const topic of new Set(results.map(r=>r.topic))) if(!used.has(topic)) modules.push({title:topic,topics:[topic],number:null,link:''});
+    return modules.map(m=>{
+      const found=results.filter(r=>m.topics.includes(r.topic));
+      const correct=found.filter(r=>r.correct===true).length;
+      const complete=m.topics.every(t=>found.some(r=>r.topic===t));
+      const status=!found.length?'unknown':correct===0?'priority':correct<found.length||!complete?'consolidate':'scan';
+      return {...m,status,correct,total:found.length};
+    });
+  }
+  function renderRevisionPlan(results) {
+    const plan=revisionPlan(results);
+    const section=el('section','revision-plan');
+    section.append(el('p','eyebrow','VOTRE FEUILLE DE ROUTE'),el('h3','','Quels modules travailler en priorité ?'),
+      el('p','muted','Classement selon vos réponses, dans l’ordre pédagogique du cours. Une bonne réponse suggère un acquis ponctuel : une lecture rapide et un exercice de vérification restent conseillés.'));
+    const groups=[
+      ['priority','01 · À étudier ou réviser en priorité','Reprenez les concepts, les exemples et les exercices corrigés.'],
+      ['consolidate','02 · À consolider','Revoyez les points fragiles et entraînez-vous sur les notions partiellement évaluées.'],
+      ['unknown','03 · À découvrir ou à évaluer','Le test ne permet pas de conclure sur ces modules. Étudiez-les normalement ou vérifiez vos acquis.'],
+      ['scan','04 · À parcourir rapidement','Les réponses sont correctes sur les notions testées. Relisez la synthèse et validez par un exercice.']
+    ];
+    for(const [status,title,description] of groups){
+      const items=plan.filter(m=>m.status===status);
+      const group=el('div','revision-group');group.dataset.state=status;
+      group.append(el('h4','',title+' ('+items.length+')'),el('p','muted',description));
+      if(!items.length)group.append(el('p','muted','Aucun module dans cette catégorie.'));
+      for(const m of items){
+        const row=el('div','revision-module');
+        const label=(id==='ccna1'&&m.number?'M'+String(m.number).padStart(2,'0')+' — ':'')+m.title;
+        const detail=el('div');detail.append(el('strong','',label),el('p','muted',m.total?m.correct+' / '+m.total+' réponse(s) correcte(s) · échantillon limité':'Non évalué par ce test'));
+        row.append(detail);
+        if(m.link&&validUrl(course.url))row.append(anchor(status==='scan'?'Parcourir →':'Étudier →',new URL(m.link,course.url).href));
+        else if(validUrl(course.url))row.append(anchor('Voir le cours →',course.url));
+        else row.append(el('span','muted','Ressource à publier'));
+        group.append(row);
+      }
+      section.append(group);
+    }
+    return section;
+  }
   // ------------------------------------------------------------ bilan
   function renderResult({ results, stored }) {
     renderSkillMap(results);
@@ -237,7 +291,7 @@
       part.append(list);
       grid.append(part);
     }
-    box.append(grid, el('h3', '', 'Parcours recommandé pour '+course.title),el('p','muted','Objectif pratique conseillé : '+coursePedagogy()[2]+'.'),anchor('Voir ma démarche personnalisée','#approach-title'));
+    box.append(renderRevisionPlan(results), grid, el('h3', '', 'Parcours recommandé pour '+course.title),el('p','muted','Objectif pratique conseillé : '+coursePedagogy()[2]+'.'),anchor('Voir ma démarche personnalisée','#approach-title'));
 
     const weak = results.filter(x => !x.correct);
     if (!weak.length) box.append(el('p', '', 'Poursuivez avec des exercices pratiques et des problèmes plus complexes.'));
